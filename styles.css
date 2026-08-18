@@ -1,0 +1,588 @@
+/* ==========================================================================
+   Eazy-D Driving Academy — Stylesheet
+   Mobile-first: base styles target small screens, then @media (min-width)
+   blocks widen the layout for tablets and desktops as the viewport grows.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens (CSS custom properties)
+   Keeping colours, spacing, etc. as variables means the whole site's look
+   can be tweaked from one place.
+   -------------------------------------------------------------------------- */
+:root {
+  --color-accent: #378ADD;      /* buttons, links, highlights */
+  --color-accent-dark: #2c6fb3; /* hover state for accent */
+  --color-heading: #042C53;     /* headings & dark text */
+  --color-body: #5F5E5A;        /* body copy grey */
+  --color-bg: #FFFFFF;          /* main background */
+  --color-bg-alt: #F7F9FB;      /* alternate section background, off-white */
+  --color-border: #E3E8EE;      /* subtle borders instead of heavy shadows */
+
+  --radius: 10px;
+  --max-width: 1100px;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & base
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-body);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  color: var(--color-heading);
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+}
+
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.15rem; }
+
+p {
+  margin: 0 0 var(--space-2);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+/* --------------------------------------------------------------------------
+   3. Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  border-radius: 999px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 12px 22px;
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  padding: 10px 20px;
+}
+
+.btn-outline:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.btn-large {
+  padding: 14px 28px;
+  font-size: 1.05rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Header
+   -------------------------------------------------------------------------- */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-heading);
+}
+
+.logo span {
+  font-weight: 400;
+  color: var(--color-body);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  padding: var(--space-5) 0;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  margin-bottom: var(--space-1);
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: var(--space-2);
+}
+
+.hero-sub {
+  max-width: 620px;
+  margin: 0 auto var(--space-3);
+  font-size: 1.05rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Section layout
+   -------------------------------------------------------------------------- */
+.section {
+  padding: var(--space-5) 0;
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+}
+
+.section-sub {
+  max-width: 640px;
+  margin-bottom: var(--space-4);
+  font-size: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.grid-4 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   7. Cards (shared base for value/price/step/testimonial cards)
+   -------------------------------------------------------------------------- */
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+/* Why Eazy-D value cards */
+.icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+}
+
+.icon-circle svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Pricing cards */
+.price-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.price-card .price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin: var(--space-1) 0 2px;
+}
+
+.price-note {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: var(--space-2);
+}
+
+.price-desc {
+  flex-grow: 1;
+}
+
+.price-card .btn {
+  align-self: flex-start;
+  margin-top: var(--space-1);
+}
+
+.price-card.featured {
+  border-color: var(--color-accent);
+  border-width: 2px;
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  right: var(--space-3);
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* Steps */
+.step-number {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: var(--space-1);
+}
+
+/* --------------------------------------------------------------------------
+   8. Testimonials (simple scroll-snap carousel)
+   -------------------------------------------------------------------------- */
+.testimonial-track {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--space-2);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.testimonial-card {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .testimonial-card { flex-basis: 45%; }
+}
+
+@media (min-width: 900px) {
+  .testimonial-card { flex-basis: 31%; }
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: var(--color-heading);
+}
+
+.testimonial-card footer {
+  font-weight: 600;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.testimonial-controls {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.carousel-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-heading);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.carousel-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   9. Service area
+   -------------------------------------------------------------------------- */
+.area-inner {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+@media (min-width: 780px) {
+  .area-inner {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.area-list li {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.area-icon {
+  color: var(--color-accent);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+
+/* --------------------------------------------------------------------------
+   10. Contact / WhatsApp form
+   -------------------------------------------------------------------------- */
+.contact-inner {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 780px) {
+  .contact-inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.contact-details {
+  margin-top: var(--space-3);
+}
+
+.contact-details li {
+  margin-bottom: var(--space-1);
+  color: var(--color-heading);
+}
+
+.contact-form {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  font-weight: 600;
+  color: var(--color-heading);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  margin-top: var(--space-2);
+}
+
+.contact-form label:first-child {
+  margin-top: 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 10px 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-heading);
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.contact-form .btn {
+  margin-top: var(--space-3);
+}
+
+.form-error {
+  color: #C0392B;
+  font-size: 0.88rem;
+  margin: var(--space-1) 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   11. FAQ
+   -------------------------------------------------------------------------- */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 780px;
+}
+
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.faq-item h3 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.faq-item p {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--color-heading);
+  color: #C9D6E3;
+  padding: var(--space-4) 0 var(--space-2);
+}
+
+.footer-inner {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .footer-inner {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.footer-logo {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: var(--space-1);
+}
+
+.footer-logo span {
+  color: #C9D6E3;
+  font-weight: 400;
+}
+
+.site-footer h3 {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.site-footer a {
+  color: #C9D6E3;
+}
+
+.site-footer li {
+  margin-bottom: 4px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.82rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+}
