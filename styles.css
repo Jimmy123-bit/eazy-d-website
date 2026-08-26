@@ -398,6 +398,53 @@ img, svg {
 }
 
 /* --------------------------------------------------------------------------
+   8b. Student gallery ("Success stories")
+   Avatars are CSS-only placeholders (initials or a generic icon) — no stock
+   photos of people, since these aren't verified real students yet.
+   -------------------------------------------------------------------------- */
+.gallery-card {
+  text-align: center;
+}
+
+.avatar-placeholder {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-2);
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  border: 1.5px solid var(--color-border);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.avatar-placeholder svg {
+  width: 26px;
+  height: 26px;
+}
+
+.gallery-caption {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+.placeholder-card .avatar-placeholder {
+  border-style: dashed;
+  color: var(--color-border);
+}
+
+.gallery-caption-placeholder {
+  color: var(--color-body);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
    9. Service area
    -------------------------------------------------------------------------- */
 .area-inner {
