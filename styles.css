@@ -165,6 +165,8 @@ img, svg {
   font-weight: 700;
   font-size: 1.1rem;
   color: var(--color-heading);
+  display: inline-flex;
+  align-items: center;
 }
 
 .logo span {
@@ -174,6 +176,19 @@ img, svg {
 
 .logo:hover {
   text-decoration: none;
+}
+
+/* Header logo image: kept compact so it doesn't dominate the nav bar. */
+.logo-img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .logo-img {
+    height: 44px;
+  }
 }
 
 /* --------------------------------------------------------------------------
